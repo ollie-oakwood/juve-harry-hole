@@ -10,7 +10,7 @@ window.addEventListener('pageshow',syncOpened);window.addEventListener('storage'
 const featuredLinks=document.querySelectorAll('.feature-body h2 a,.feature-body .read');
 const featureId=featuredLinks[0]?.href.match(/\/(\d+)\.html(?:[?#]|$)/)?.[1];
 if(featureId){featuredLinks.forEach(a=>bindOpened(a,featureId));const date=document.querySelector('.feature-body .metadata');if(date)date.append(makeOpened(featureId))}
-function card(x){const c=document.createElement('article');c.className='card';const top=document.createElement('div');top.className='card-top';const dt=document.createElement('time');dt.className='card-date';dt.dateTime=x.date;dt.textContent=fmt.format(new Date(x.date));const num=document.createElement('span');num.className='card-index';num.textContent=x.local?'HARRY HOLE':'ИЗ БЛОГА';top.append(dt,num);const h=document.createElement('h3'),a=document.createElement('a');a.textContent=x.title;a.href=x.local?'articles/'+x.id+'.html':x.source;if(!x.local){a.target='_blank';a.rel='noopener noreferrer'}h.append(a);const foot=document.createElement('div');foot.className='card-footer';const link=a.cloneNode(false);link.textContent=x.local?'Читать статью':'Читать оригинал';const mark=document.createElement('span');mark.className='pill';mark.textContent=x.local?'В архиве':'Спортс';const labels=document.createElement('span');labels.className='hh-card-labels';labels.append(makeOpened(x.id),mark);foot.append(link,labels);bindOpened(a,x.id);bindOpened(link,x.id);c.append(top,h,foot);return c}
+function card(x){const c=document.createElement('article');c.className='card';const top=document.createElement('div');top.className='card-top';const dt=document.createElement('time');dt.className='card-date';dt.dateTime=x.date;dt.textContent=fmt.format(new Date(x.date));const num=document.createElement('span');num.className='card-index';num.textContent=x.local?(x.authors?.length>1?'СОАВТОРСТВО':'HARRY HOLE'):'ИЗ БЛОГА';top.append(dt,num);const h=document.createElement('h3'),a=document.createElement('a');a.textContent=x.title;a.href=x.local?'articles/'+x.id+'.html':x.source;if(!x.local){a.target='_blank';a.rel='noopener noreferrer'}h.append(a);const foot=document.createElement('div');foot.className='card-footer';const link=a.cloneNode(false);link.textContent=x.local?'Читать статью':'Читать оригинал';const mark=document.createElement('span');mark.className='pill';mark.textContent=x.local?'В архиве':'Спортс';const labels=document.createElement('span');labels.className='hh-card-labels';labels.append(makeOpened(x.id),mark);foot.append(link,labels);bindOpened(a,x.id);bindOpened(link,x.id);c.append(top,h,foot);return c}
 let hoveredYear=null;
 const hoverYears=window.matchMedia('(hover: hover) and (pointer: fine)');
 function moveYearIndicator(){
@@ -174,3 +174,16 @@ fetch('catalog.json').then(x=>{if(!x.ok)throw Error('catalog');return x.json()})
   reset();
   if(typeof ResizeObserver==='function')new ResizeObserver(()=>{fit();move(x,y)}).observe(svg);
 })();
+
+/* Discreet page navigation, matching the archive's chalk and sage palette. */
+(()=> {
+ if(document.querySelector('.hh-scroll-nav'))return;
+ const nav=document.createElement('nav');nav.className='hh-scroll-nav';nav.setAttribute('aria-label','Прокрутка страницы');
+ for(const [which,label] of [['up','Наверх'],['down','Вниз']]){
+  const btn=document.createElement('button');btn.type='button';btn.className='hh-scroll-'+which;btn.setAttribute('aria-label',label);btn.title=label;
+  btn.addEventListener('click',()=>window.scrollTo({top:which==='up'?0:document.documentElement.scrollHeight,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}));
+  nav.append(btn);
+ }
+ document.body.append(nav);
+})();
+

@@ -32,3 +32,16 @@
   const body=main.querySelector('.article-body');
   if(body){const bottom=makeBar();bottom.style.margin='16px 0';body.insertAdjacentElement('afterend',bottom)}
 })();
+
+/* Discreet page navigation, matching the archive's chalk and sage palette. */
+(()=> {
+ if(document.querySelector('.hh-scroll-nav'))return;
+ const nav=document.createElement('nav');nav.className='hh-scroll-nav';nav.setAttribute('aria-label','Прокрутка страницы');
+ for(const [which,label] of [['up','Наверх'],['down','Вниз']]){
+  const btn=document.createElement('button');btn.type='button';btn.className='hh-scroll-'+which;btn.setAttribute('aria-label',label);btn.title=label;
+  btn.addEventListener('click',()=>window.scrollTo({top:which==='up'?0:document.documentElement.scrollHeight,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}));
+  nav.append(btn);
+ }
+ document.body.append(nav);
+})();
+
