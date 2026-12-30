@@ -8,9 +8,45 @@
   const url=canonical.href;
   const articleId=url.match(/\/(\d+)\.html(?:[?#]|$)/)?.[1];
   if(articleId){try{const key='hh-opened-articles-v1',raw=JSON.parse(localStorage.getItem(key)||'[]'),opened=new Set(Array.isArray(raw)?raw.map(String):[]);opened.add(articleId);localStorage.setItem(key,JSON.stringify([...opened]))}catch{}}
+  
+// A personal reading list stored on this device only.
+const SAVED_KEY='hh-saved-articles-v1';
+function readSaved(){try{const raw=JSON.parse(localStorage.getItem(SAVED_KEY)||'[]');return new Set(Array.isArray(raw)?raw.map(String).filter(id=>/^\d+$/.test(id)):[])}catch{return null}}
+let saved=readSaved()||new Set();
+function refreshSaved(){const current=readSaved();if(current)saved=current;updateSavedControls()}
+function updateSavedControls(){
+ document.querySelectorAll('button[data-hh-saved-id]').forEach(b=>{
+  const on=saved.has(b.dataset.hhSavedId);
+  b.setAttribute('aria-pressed',String(on));
+  b.title=on?'Убрать из отложенных':'Отложить для чтения';
+  b.querySelector('.hh-save-text').textContent=on?'Отложено':'Отложить';
+ });
+ const link=document.querySelector('.hh-saved-nav');
+ if(link){link.title=saved.size?'Отложено: '+saved.size:'Отложенные статьи';link.setAttribute('aria-label','Отложено: '+saved.size)}
+}
+function makeSavedNav(href){
+ const nav=document.querySelector('.masthead .links');if(!nav)return null;
+ const link=document.createElement('a');link.className='hh-saved-nav';link.href=href;link.textContent='Отложено';nav.insertBefore(link,nav.querySelector('.tg'));return link;
+}
+function makeSavedButton(id,kind,after){
+ id=String(id);const b=document.createElement('button');b.type='button';b.className='hh-save-button hh-save-'+kind;b.dataset.hhSavedId=id;
+ if(kind!=='card'){const icon=document.createElementNS('http://www.w3.org/2000/svg','svg');icon.setAttribute('viewBox','0 0 24 24');icon.setAttribute('aria-hidden','true');icon.setAttribute('width','16');icon.setAttribute('height','16');const path=document.createElementNS(icon.namespaceURI,'path');path.setAttribute('d','M6 4h12v16l-6-4-6 4z');path.setAttribute('stroke','currentColor');path.setAttribute('stroke-width','1.65');path.setAttribute('stroke-linejoin','round');path.setAttribute('fill','none');icon.append(path);b.append(icon)}
+ const t=document.createElement('span');t.className='hh-save-text';b.append(t);
+ const apply=()=>{const on=saved.has(id);b.setAttribute('aria-pressed',String(on));b.title=on?'Убрать из отложенных':'Отложить для чтения';t.textContent=on?'Отложено':'Отложить'};
+ apply();
+ b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();const current=readSaved();if(current)saved=current;
+  if(saved.has(id))saved.delete(id);else saved.add(id);
+  try{localStorage.setItem(SAVED_KEY,JSON.stringify([...saved]))}catch{}
+  updateSavedControls();apply();if(after)after();
+ });
+ return b;
+}
+
+  makeSavedNav('../index.html?saved=1#archive');updateSavedControls();
+  window.addEventListener('pageshow',refreshSaved);window.addEventListener('storage',e=>{if(e.key===SAVED_KEY||e.key===null)refreshSaved()});document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshSaved()});
   const title=heading.textContent.trim();
   const style=document.createElement('style');style.textContent='.hh-share{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 16px}.hh-share-button{display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:7px 12px;border:1px solid #d3d0cb;border-radius:8px;background:linear-gradient(180deg,#f9f7f4,#e9e6e2);color:#474747;font:650 13px/1.3 system-ui,sans-serif;cursor:pointer;box-shadow:2px 3px 6px #47423a16}.hh-share-button:hover,.hh-share-button:active,.hh-share-button:focus-visible{background:#606e52;color:white;border-color:#606e52}.hh-share-note{color:#606e52;font-size:12px}.hh-share input{flex:1;min-width:0;max-width:100%;font-size:13px;border:1px solid #d3d0cb;border-radius:6px;padding:6px;color:#474747;background:#f9f7f4}.hh-share [hidden]{display:none}';document.head.append(style);
-  function makeBar(){
+  function makeBar(withSaved=false){
   const bar=document.createElement('div');bar.className='hh-share';
   const button=document.createElement('button');button.type='button';button.className='hh-share-button';
   button.innerHTML='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V3m-5 5 5-5 5 5M5 13v7h14v-7"/></svg><span>Поделиться</span>';
@@ -26,9 +62,9 @@
     if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({title,url});return}catch(e){if(e.name==='AbortError')return}}
     await copy()
   });
-  bar.append(button,note,input);return bar;
+  bar.append(button);if(withSaved&&articleId)bar.append(makeSavedButton(articleId,'article'));bar.append(note,input);return bar;
   }
-  heading.insertAdjacentElement('afterend',makeBar());
+  heading.insertAdjacentElement('afterend',makeBar(true));
   const body=main.querySelector('.article-body');
   if(body){const bottom=makeBar();bottom.style.margin='16px 0';body.insertAdjacentElement('afterend',bottom)}
 })();

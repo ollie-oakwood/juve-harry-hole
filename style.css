@@ -412,3 +412,36 @@ body:has(.article-wrap) .hh-scroll-nav{right:max(7px,calc((100vw - 820px)/2 - 30
 @media(max-width:600px){.hh-scroll-nav,body:has(.article-wrap) .hh-scroll-nav{top:auto;bottom:max(14px,env(safe-area-inset-bottom));right:6px;transform:none}.hh-scroll-nav button{width:28px;height:28px}}
 @media(prefers-reduced-motion:reduce){.hh-scroll-nav button{transition:none}}
 
+
+/* Personal reading list, isolated from the opened-article mark. */
+.hh-saved-view .hero,.hh-saved-view .featured{display:none!important}
+.hh-card-labels{margin-left:auto}
+.hh-card-actions{display:inline-flex;align-items:center;gap:0;flex-wrap:wrap;min-width:0}
+.hh-card-actions a{white-space:nowrap;position:relative;z-index:2}
+.hh-save-button{font:inherit;color:#474747;background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;white-space:nowrap}
+.hh-save-card{position:relative;z-index:2;font-weight:650;font-size:12px;padding:6px 0 6px 8px;margin-left:8px;line-height:1.3}
+.hh-save-card .hh-save-text{display:inline-block;min-width:60px;text-align:left}
+.hh-save-feature .hh-save-text,.hh-save-article .hh-save-text{display:inline-block;min-width:65px;text-align:left}
+.hh-save-card::before{content:"";position:absolute;left:0;top:7px;bottom:7px;width:1px;background:#D6D1CA}
+.hh-save-button[aria-pressed=true]{color:#606E52}
+.hh-save-feature,.hh-save-article{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:36px;padding:7px 12px;border:1px solid #47423A16;border-radius:8px;background:linear-gradient(180deg,#F9F7F4,#E9E6E2);color:#474747;font:650 13px/1.3 system-ui,sans-serif;box-shadow:inset 0 1px 0 #ffffff80,1px 2px 4px #47423a13}
+.hh-save-button[aria-pressed=true] svg path{fill:#606E5228}
+.hh-save-feature[aria-pressed=true],.hh-save-article[aria-pressed=true]{background:#E6E9DF;color:#506144;border-color:#CED5C4}
+.hh-feature-actions{display:flex;align-items:center;align-self:start;gap:9px;flex-wrap:wrap;margin-top:8px}
+.hh-feature-actions .read{margin-top:0;align-self:center}
+.hh-card-actions .hh-save-button:active{color:#606E52}
+@media(hover:hover) and (pointer:fine){.hh-save-card:hover,.hh-saved-nav:hover,.hh-saved-back:hover{color:#606E52}.hh-save-feature:hover,.hh-save-article:hover{background:#F6F5F1;color:#606E52}}
+.hh-saved-nav{white-space:nowrap;color:#474747}
+.hh-saved-nav[aria-current=page]{color:#606E52;font-weight:800}
+.hh-saved-back{font-weight:750;color:#606E52;text-decoration:underline;text-underline-offset:2px;white-space:nowrap}
+.card-footer{flex-wrap:wrap;gap:4px 8px}
+@media(max-width:600px){
+ .header{gap:7px;flex-wrap:wrap}
+ .links{gap:9px}
+ .links>a.hh-saved-nav{display:inline-flex;align-items:center;min-height:36px;font-size:12px}
+ .links .tg{padding-inline:8px}
+ .card-footer{font-size:12px}
+ .hh-card-actions{flex-wrap:nowrap}
+ .hh-save-card{font-size:12px}
+}
+@media(max-width:360px){.links .tg{font-size:0;gap:0;padding:9px}.links .tg svg{width:17px}.links{gap:7px}}
