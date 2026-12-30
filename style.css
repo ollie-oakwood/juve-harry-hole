@@ -214,11 +214,11 @@ body{background:linear-gradient(145deg,#F0EDE9,#E9E6E2 62%,#EEEBE7)}
  .article-body h4{font-size:17px;line-height:1.4}
 }
 
-/* Center article illustrations without enlarging small source images. */
-.article-body img,.article-body .article-image img{display:block;max-width:80%;height:auto;margin-inline:auto}
-@media (max-width:600px){
- .article-body img,.article-body .article-image img{max-width:90%}
-}
+/* One compact illustration width; preserve intrinsic dimensions and captions. */
+.article-body img{display:block;max-width:min(90%,500px);height:auto;margin-inline:auto}
+.article-body .article-image{max-width:min(90%,500px)}
+.article-body .article-image img{max-width:100%;height:auto}
+
 
 /* Slightly smaller desktop reading type and softly rounded article photos. */
 @media (min-width:851px){.article-wrap .article-body{font-size:15px;line-height:1.72}}
