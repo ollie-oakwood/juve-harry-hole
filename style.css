@@ -266,3 +266,52 @@ body{background:linear-gradient(145deg,#F0EDE9,#E9E6E2 62%,#EEEBE7)}
  .card-footer a:hover{text-decoration-color:currentColor}
 }
 @media (prefers-reduced-motion:reduce){.card:hover{transform:none}}
+
+
+/* Quiet recessed rims, stable touch segments and full archive-card links. */
+.search input,.filter-top select,.years.hh-year-slider{
+ border:1px solid #D0CCC7;border-top-color:#C7C3BE;border-bottom-color:#FAF8F5;
+ box-shadow:inset 1px 2px 3px #47423a13,inset 0 -1px 1px #ffffff55;
+}
+.years,.years button{
+ -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation;
+}
+@media (max-width:600px){
+ .years.hh-year-slider{
+  display:grid;grid-template-columns:minmax(0,1.3fr) repeat(5,minmax(0,1fr));gap:2px;
+  padding:4px;justify-content:initial;overflow-x:hidden;
+ }
+ .years.hh-year-slider button{
+  width:100%;min-width:0;padding:8px 0;font-size:clamp(10px,3.05vw,12px);min-height:39px;
+  -webkit-tap-highlight-color:transparent;
+ }
+ .years.hh-year-slider::before{
+  background:#F8F6F3;border-color:transparent;box-shadow:0 1px 2px #47423a12,inset 0 1px 0 #ffffff60;
+ }
+ .years.hh-year-slider button:active,.years.hh-year-slider button[aria-pressed=true]:active{
+  background:transparent;border-color:transparent;color:#606E52;box-shadow:none;
+ }
+}
+.card h3 a::after{content:"";position:absolute;inset:0;cursor:pointer}
+.card-footer a{position:relative;z-index:1}
+@media(hover:hover) and (pointer:fine){
+ .card:hover h3 a,.card h3 a:hover,.feature-body h2 a:hover{
+  color:#606E52;text-decoration:none;
+ }
+ .card-footer a:hover{text-decoration:none}
+ .feature-body .read{
+  position:relative;overflow:hidden;isolation:isolate;
+ }
+ .feature-body .read:hover{
+  background:linear-gradient(180deg,#E9E6E2,#F9F7F4);color:#474747;
+  border-color:#D3D0CB;box-shadow:inset 0 1px 2px #ffffff80,1px 2px 4px #47423a15;
+ }
+ .feature-body .read::after{
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;
+  background:linear-gradient(110deg,transparent 25%,#ffffff90 50%,transparent 75%);
+  transform:translateX(-130%);
+ }
+ .feature-body .read:hover::after{animation:hh-read-sheen .62s ease-out 1}
+}
+@keyframes hh-read-sheen{from{transform:translateX(-130%)}to{transform:translateX(130%)}}
+@media(prefers-reduced-motion:reduce){.feature-body .read:hover::after{animation:none}}
