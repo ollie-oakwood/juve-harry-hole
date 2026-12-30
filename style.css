@@ -126,7 +126,8 @@ body{background:linear-gradient(145deg,#e1e2e4,#d6d8db 62%,#dfe0e3);background-a
 /* Ollie's graphite / sage / olive palette. The body remains high contrast. */
 :root{--ink:#474747;--accent:#91A56E;--accent-light:#C0CCA4;--sage:#606E52;--olive:#91A56E;--pale:#C0CCA4}
 .hero{background:#474747}
-@media(min-width:601px){.hero{background:linear-gradient(90deg,#474747 0 75%,#fcfcfa 75% 100%)}}
+/* Align the two-tone background with the centered, max-width hero rather than the viewport percentage. */
+@media(min-width:601px){.hero{--hero-split:min(calc(100% - 60px),calc(50% + 500px));background:linear-gradient(90deg,#474747 0 var(--hero-split),#fcfcfa var(--hero-split) 100%)}}
 .feature-body h2,.card h3,.section-head h2,.article-wrap h1,.article-body h2,.article-body h3,.article-body h4{color:var(--sage)}
 .feature-graphic .flag{color:#474747}
 .article-body blockquote{margin:1.75em 0;padding:16px 21px;border-left:3px solid #91A56E;background:#E0E6D2;border-radius:8px;color:#474747;font-style:normal;box-shadow:inset 0 1px 2px #ffffff90}
