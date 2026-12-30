@@ -189,3 +189,17 @@ body{background:linear-gradient(145deg,#F0EDE9,#E9E6E2 62%,#EEEBE7)}
  .section-head h2{font-size:clamp(25px,2.65vw,32px);font-weight:720;line-height:1.2;letter-spacing:-.025em}
  .card h3{font-size:17px;font-weight:650;line-height:1.36;letter-spacing:-.012em}
 }
+
+/* Smaller desktop type, with the original mobile size and reading layout retained. */
+@media (min-width:851px){
+ .hero h1{font-size:clamp(30px,3.2vw,38px);line-height:1.04;letter-spacing:-.04em}
+ .hero h1 span{font-size:.64em;line-height:1.15}
+ .feature-body h2{font-size:19px;font-weight:650;line-height:1.36;letter-spacing:-.01em}
+ .section-head h2{font-size:21px;font-weight:700;line-height:1.3;letter-spacing:-.015em}
+ .card h3{font-size:15px;font-weight:650;line-height:1.42;letter-spacing:0}
+}
+/* Maintain the natural aspect ratio of illustrations inserted by the editor. */
+.article-body .article-image{margin:24px auto;text-align:center}
+.article-body .article-image img{display:block;max-width:100%;height:auto;margin-inline:auto}
+.article-body .article-image figcaption{font-size:13px;line-height:1.5;margin-top:8px;color:var(--muted)}
+.article-body .article-image .image-credit{display:block;font-size:12px}
