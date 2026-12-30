@@ -22,8 +22,18 @@ fetch('catalog.json').then(x=>{if(!x.ok)throw Error('catalog');return x.json()})
     for(let i=1;i<4;i++)nets.append(make('path',{d:'M'+(x+i*4.5)+' 104V156',opacity:'.45'}));
     for(let i=1;i<6;i++)nets.append(make('path',{d:'M'+x+' '+(104+i*52/6)+'h18',opacity:'.45'}));
   }
-  svg.insertBefore(nets,ball);
-  ball.prepend(make('circle',{r:50,fill:'transparent',stroke:'none'}));
+  svg.insertBefore(nets,ball);  // Classic black-and-white pentagon pattern, drawn in the existing ball's coordinate system.
+  ball.replaceChildren(
+    make('circle',{r:50,fill:'transparent',stroke:'none'}),
+    make('circle',{r:25,fill:'#171717',stroke:'none'}),
+    ...[
+      'M-10 -21 L-1 -18 L-1 -9 L-9 -3 L-18 -6 L-19 -13 Z',
+      'M10 -21 L1 -18 L1 -9 L9 -3 L18 -6 L19 -13 Z',
+      'M-19 -4 L-10 -1 L-7 9 L-12 15 L-19 14 L-23 5 Z',
+      'M19 -4 L10 -1 L7 9 L12 15 L19 14 L23 5 Z',
+      'M-6 10 H6 L10 16 L5.5 23 H-5.5 L-10 16 Z'
+    ].map(d=>make('path',{d,fill:'#ffffff',stroke:'none'}))
+  );
   ball.style.cursor='grab';ball.style.touchAction='none';ball.style.outlineOffset='4px';
   ball.setAttribute('tabindex','0');ball.setAttribute('role','button');
   ball.setAttribute('aria-label','Мяч. Толкните щелчком или быстрым движением. Стрелки и Enter — управление с клавиатуры.');
