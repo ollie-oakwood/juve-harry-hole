@@ -1,0 +1,27 @@
+/* Share the article's canonical URL; no tracking or external service. */
+(() => {
+  'use strict';
+  const main=document.querySelector('.article-wrap');
+  const canonical=document.querySelector('link[rel="canonical"]');
+  const heading=main?.querySelector('h1');
+  if(!main||!canonical||!heading||main.querySelector('.hh-share'))return;
+  const url=canonical.href;
+  const title=heading.textContent.trim();
+  const style=document.createElement('style');style.textContent='.hh-share{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 16px}.hh-share-button{display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:7px 12px;border:1px solid #d3d0cb;border-radius:8px;background:linear-gradient(180deg,#f9f7f4,#e9e6e2);color:#474747;font:650 13px/1.3 system-ui,sans-serif;cursor:pointer;box-shadow:2px 3px 6px #47423a16}.hh-share-button:hover,.hh-share-button:active,.hh-share-button:focus-visible{background:#606e52;color:white;border-color:#606e52}.hh-share-note{color:#606e52;font-size:12px}.hh-share input{flex:1;min-width:0;max-width:100%;font-size:13px;border:1px solid #d3d0cb;border-radius:6px;padding:6px;color:#474747;background:#f9f7f4}.hh-share [hidden]{display:none}';document.head.append(style);
+  const bar=document.createElement('div');bar.className='hh-share';
+  const button=document.createElement('button');button.type='button';button.className='hh-share-button';
+  button.innerHTML='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V3m-5 5 5-5 5 5M5 13v7h14v-7"/></svg><span>Поделиться</span>';
+  const note=document.createElement('span');note.className='hh-share-note';note.setAttribute('role','status');note.setAttribute('aria-live','polite');
+  const input=document.createElement('input');input.type='url';input.readOnly=true;input.value=url;input.hidden=true;input.setAttribute('aria-label','Ссылка на статью');
+  let timer;
+  function show(msg){note.textContent=msg;clearTimeout(timer);timer=setTimeout(()=>{note.textContent=''},2600)}
+  async function copy(){
+    try{if(!navigator.clipboard?.writeText)throw Error();await navigator.clipboard.writeText(url);input.hidden=true;show('Ссылка скопирована');return}
+    catch{input.hidden=false;input.focus();input.select();show('Скопируйте ссылку')}
+  }
+  button.addEventListener('click',async()=>{
+    if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({title,url});return}catch(e){if(e.name==='AbortError')return}}
+    await copy()
+  });
+  bar.append(button,note,input);heading.insertAdjacentElement('afterend',bar);
+})();
