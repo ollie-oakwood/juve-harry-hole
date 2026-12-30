@@ -226,3 +226,14 @@ body{background:linear-gradient(145deg,#F0EDE9,#E9E6E2 62%,#EEEBE7)}
 
 /* A quiet editorial label, placed off the interactive pitch by archive.js. */
 .feature-body>.flag{display:inline-flex;align-self:flex-start;border-radius:6px;padding:4px 8px;margin:0 0 7px;background:#E7E4E0;border:1px solid #DAD6D1;color:#474747;font-size:10px;font-weight:800;letter-spacing:.08em;line-height:1.35}
+
+/* Sliding matte-white year selection. Hover is deliberately neutral. */
+.years.hh-year-slider{position:relative;isolation:isolate;display:inline-flex;flex-wrap:nowrap;max-width:100%;gap:4px;overflow-x:auto;scrollbar-width:none}
+.years.hh-year-slider::-webkit-scrollbar{display:none}
+.years.hh-year-slider::before{content:"";position:absolute;z-index:0;left:0;top:var(--hh-year-y,5px);width:var(--hh-year-w,0px);height:var(--hh-year-h,39px);transform:translateX(var(--hh-year-x,0px));border-radius:9px;background:linear-gradient(180deg,#F9F7F4,#EEECE8);border:1px solid #91A56E;box-sizing:border-box;box-shadow:inset 0 1px 2px #fff,1px 2px 3px #47423a14;pointer-events:none;opacity:0}
+.years.hh-year-slider.hh-years-ready::before{opacity:1;transition:transform .32s cubic-bezier(.22,.75,.22,1),width .32s cubic-bezier(.22,.75,.22,1)}
+.years.hh-year-slider button,.years.hh-year-slider button:hover,.years.hh-year-slider button[aria-pressed=true]{flex:0 0 auto;position:relative;z-index:1;white-space:nowrap;background:transparent;color:#474747;border:1px solid transparent;box-shadow:none;transform:none;transition:none}
+.years.hh-year-slider button:active{background:#606E52;color:#FFFFFF;border-color:#606E52;box-shadow:none}
+.years.hh-year-slider button:focus-visible{outline:2px solid #606E52;outline-offset:-3px}
+@media(max-width:600px){.years.hh-year-slider{width:100%;gap:2px;padding:4px;justify-content:space-between}.years.hh-year-slider button{flex:1 0 auto;min-width:42px;padding:8px 6px;font-size:12px}}
+@media(prefers-reduced-motion:reduce){.years.hh-year-slider.hh-years-ready::before{transition:none}}
