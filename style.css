@@ -212,3 +212,9 @@ body{background:linear-gradient(145deg,#F0EDE9,#E9E6E2 62%,#EEEBE7)}
  .article-body h3{font-size:19px;line-height:1.35}
  .article-body h4{font-size:17px;line-height:1.4}
 }
+
+/* Center article illustrations without enlarging small source images. */
+.article-body img,.article-body .article-image img{display:block;max-width:80%;height:auto;margin-inline:auto}
+@media (max-width:600px){
+ .article-body img,.article-body .article-image img{max-width:90%}
+}
