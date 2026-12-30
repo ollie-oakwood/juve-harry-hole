@@ -182,3 +182,10 @@ body{background:linear-gradient(145deg,#F0EDE9,#E9E6E2 62%,#EEEBE7)}
 }
 
 .fulltext-toggle{font-size:14px;display:flex;align-items:center;gap:8px}.fulltext-toggle input{width:18px;height:18px;accent-color:#111}
+
+/* Compact desktop editorial headlines. Preserve the mobile layout and article typography. */
+@media (min-width:851px){
+ .feature-body h2{font-size:clamp(23px,2.1vw,28px);font-weight:700;line-height:1.24;letter-spacing:-.02em}
+ .section-head h2{font-size:clamp(25px,2.65vw,32px);font-weight:720;line-height:1.2;letter-spacing:-.025em}
+ .card h3{font-size:17px;font-weight:650;line-height:1.36;letter-spacing:-.012em}
+}
