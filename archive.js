@@ -1,6 +1,8 @@
 (()=>{const q=document.querySelector('#query'),sort=document.querySelector('#sort'),years=document.querySelector('#years'),grid=document.querySelector('#grid'),count=document.querySelector('#count'),more=document.querySelector('#more'),clear=document.querySelector('#clear');const full=document.querySelector('#fulltext');let bodies=null,busy=false;let data=[],year='all',limit=24,filtered=[];const normalize=s=>s.toLocaleLowerCase('ru').replace(/ё/g,'е').normalize('NFC');const fmt=new Intl.DateTimeFormat('ru-RU',{year:'numeric',month:'long',day:'numeric',timeZone:'Europe/Moscow'});function card(x){const c=document.createElement('article');c.className='card';const top=document.createElement('div');top.className='card-top';const dt=document.createElement('time');dt.className='card-date';dt.dateTime=x.date;dt.textContent=fmt.format(new Date(x.date));const num=document.createElement('span');num.className='card-index';num.textContent=x.local?'HARRY HOLE':'ИЗ БЛОГА';top.append(dt,num);const h=document.createElement('h3'),a=document.createElement('a');a.textContent=x.title;a.href=x.local?'articles/'+x.id+'.html':x.source;if(!x.local){a.target='_blank';a.rel='noopener noreferrer'}h.append(a);const foot=document.createElement('div');foot.className='card-footer';const link=a.cloneNode(false);link.textContent=x.local?'Читать статью':'Читать оригинал';const mark=document.createElement('span');mark.className='pill';mark.textContent=x.local?'В архиве':'Спортс';foot.append(link,mark);c.append(top,h,foot);return c}
+let hoveredYear=null;
+const hoverYears=window.matchMedia('(hover: hover) and (pointer: fine)');
 function moveYearIndicator(){
- const selected=years.querySelector('button[aria-pressed="true"]');if(!selected)return;
+ const selected=(hoverYears.matches&&hoveredYear)||years.querySelector('button[aria-pressed="true"]');if(!selected)return;
  years.classList.add('hh-year-slider');
  years.style.setProperty('--hh-year-x',selected.offsetLeft+'px');
  years.style.setProperty('--hh-year-y',selected.offsetTop+'px');
@@ -8,6 +10,16 @@ function moveYearIndicator(){
  years.style.setProperty('--hh-year-h',selected.offsetHeight+'px');
  if(!years.classList.contains('hh-years-ready'))requestAnimationFrame(()=>years.classList.add('hh-years-ready'));
 }
+years.addEventListener('pointerover',e=>{
+ if(e.pointerType!=='mouse'||!hoverYears.matches)return;
+ const b=e.target.closest('button[data-year]');
+ if(b&&years.contains(b)&&b!==hoveredYear){hoveredYear=b;moveYearIndicator();}
+});
+const restoreYearIndicator=()=>{hoveredYear=null;moveYearIndicator();};
+years.addEventListener('pointerleave',restoreYearIndicator);
+years.addEventListener('pointercancel',restoreYearIndicator);
+years.addEventListener('focusin',e=>{if(e.target.matches(':focus-visible'))restoreYearIndicator();});
+hoverYears.addEventListener('change',restoreYearIndicator);
 window.addEventListener('resize',moveYearIndicator,{passive:true});
 if(typeof ResizeObserver==='function')new ResizeObserver(moveYearIndicator).observe(years);
 function render(reset=true){if(reset)limit=24;const tokens=normalize(q.value.trim()).split(/\s+/).filter(Boolean);filtered=data.filter(x=>(year==='all'||x.date.startsWith(year))&&tokens.every(t=>normalize(x.title).includes(t)||(full.checked&&bodies&&normalize(bodies.get(x.id)||'').includes(t)))).sort((a,b)=>sort.value==='old'?a.date.localeCompare(b.date):b.date.localeCompare(a.date));count.textContent='Найдено: '+filtered.length+' из '+data.length+' публикаций';grid.replaceChildren();if(!filtered.length){const e=document.createElement('p');e.className='empty';e.textContent='По этому запросу ничего не найдено. Попробуйте фамилию или другое слово.';grid.append(e)}else grid.append(...filtered.slice(0,limit).map(card));more.hidden=limit>=filtered.length;clear.hidden=!q.value;years.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.year===year)));moveYearIndicator();}
