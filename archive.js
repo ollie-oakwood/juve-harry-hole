@@ -25,16 +25,19 @@ fetch('catalog.json').then(x=>{if(!x.ok)throw Error('catalog');return x.json()})
   svg.insertBefore(nets,ball);  // Classic black-and-white pentagon pattern, drawn in the existing ball's coordinate system.
   ball.replaceChildren(
     make('circle',{r:50,fill:'transparent',stroke:'none'}),
-    make('circle',{r:25,fill:'#171717',stroke:'none'}),
+    make('circle',{r:25,fill:'#474747',stroke:'none'}),
     ...[
       'M-10 -21 L-1 -18 L-1 -9 L-9 -3 L-18 -6 L-19 -13 Z',
       'M10 -21 L1 -18 L1 -9 L9 -3 L18 -6 L19 -13 Z',
       'M-19 -4 L-10 -1 L-7 9 L-12 15 L-19 14 L-23 5 Z',
       'M19 -4 L10 -1 L7 9 L12 15 L19 14 L23 5 Z',
       'M-6 10 H6 L10 16 L5.5 23 H-5.5 L-10 16 Z'
-    ].map(d=>make('path',{d,fill:'#ffffff',stroke:'none'}))
+    ].map(d=>make('path',{d,fill:'#f9f7f4',stroke:'none'}))
   );
-  ball.style.cursor='grab';ball.style.touchAction='none';ball.style.outlineOffset='4px';
+  ball.classList.add('hh-football');
+  ball.style.cursor='grab';ball.style.touchAction='none';ball.style.outline='none';
+  ball.append(make('circle',{r:30,fill:'none',stroke:'none',class:'hh-ball-focus','pointer-events':'none'}));
+  const focusStyle=document.createElement('style');focusStyle.textContent='.hh-football{outline:none!important}.hh-football:focus-visible .hh-ball-focus{stroke:#C0CCA4;stroke-width:2.4}';document.head.append(focusStyle);
   ball.setAttribute('tabindex','0');ball.setAttribute('role','button');
   ball.setAttribute('aria-label','Мяч. Толкните щелчком или быстрым движением. Стрелки и Enter — управление с клавиатуры.');
   const status=document.createElement('span');status.setAttribute('role','status');
@@ -64,8 +67,10 @@ fetch('catalog.json').then(x=>{if(!x.ok)throw Error('catalog');return x.json()})
     if(Math.hypot(vx,vy)>12)raf=requestAnimationFrame(tick);else stop();
   }
   function record(p){
-    const t=performance.now();samples.push({x:p.x,y:p.y,t});
-    while(samples.length>2&&samples[1].t<t-140)samples.shift();
+    const t=performance.now(),last=samples[samples.length-1];
+    if(last&&Math.hypot(p.x-last.x,p.y-last.y)<.6)return;
+    samples.push({x:p.x,y:p.y,t});
+    while(samples.length>18)samples.shift();
   }
   function goal(){
     if(y<104||y>156||(x>44&&x<416))return false;
@@ -107,8 +112,15 @@ fetch('catalog.json').then(x=>{if(!x.ok)throw Error('catalog');return x.json()})
       if(d<5){dx=x<230?-1:1;dy=0;d=1}
       beginRoll(330*dx/d,330*dy/d);return;
     }
-    const last=samples[samples.length-1],prev=samples.find(a=>a.t>=last.t-135&&a.t<last.t-8);
-    if(prev){const dt=(last.t-prev.t)/1000;beginRoll((last.x-prev.x)/dt,(last.y-prev.y)/dt)}
+    const last=samples[samples.length-1],recent=samples.slice(0,-1).reverse();
+    const distance=a=>Math.hypot(last.x-a.x,last.y-a.y);
+    const prev=recent.find(a=>last.t-a.t<=180&&distance(a)>=7)||recent.find(a=>distance(a)>=.6)||startPoint;
+    let dx=last.x-prev.x,dy=last.y-prev.y,d=Math.hypot(dx,dy);
+    if(d<.6){dx=p.x-startPoint.x;dy=p.y-startPoint.y;d=Math.hypot(dx,dy)}
+    if(d<.6){dx=1;dy=0;d=1}
+    const dt=Math.max(.016,(last.t-(prev.t??last.t-150))/1000);
+    const speed=Math.max(210,Math.min(650,d/dt));
+    beginRoll(speed*dx/d,speed*dy/d);
   });
   const cancel=e=>{if(pointer===e.pointerId){pointer=null;ball.style.cursor='grab';stop()}};
   ball.addEventListener('pointercancel',cancel);ball.addEventListener('lostpointercapture',cancel);
