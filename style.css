@@ -237,3 +237,32 @@ body{background:linear-gradient(145deg,#F0EDE9,#E9E6E2 62%,#EEEBE7)}
 .years.hh-year-slider button:focus-visible{outline:2px solid #606E52;outline-offset:-3px}
 @media(max-width:600px){.years.hh-year-slider{width:100%;gap:2px;padding:4px;justify-content:space-between}.years.hh-year-slider button{flex:1 0 auto;min-width:42px;padding:8px 6px;font-size:12px}}
 @media(prefers-reduced-motion:reduce){.years.hh-year-slider.hh-years-ready::before{transition:none}}
+
+
+/* Desktop: restrained relief and a white cursor-following year indicator. */
+@media (hover:hover) and (pointer:fine){
+ .search input,.filter-top select{
+  background:#E7E4E0;box-shadow:inset 1px 2px 3px #47423a13,inset -1px -1px 1px #ffffff42;
+ }
+ .years.hh-year-slider{
+  background:linear-gradient(180deg,#E3E0DC 0%,#E8E5E1 100%);
+  box-shadow:inset 1px 2px 3px #47423a13,inset -1px -1px 1px #ffffff42;
+ }
+ .years.hh-year-slider::before{
+  background:#F8F6F3;border-color:transparent;
+  box-shadow:0 1px 2px #47423a12,inset 0 1px 0 #ffffff60;
+ }
+ .years.hh-year-slider button:focus-visible{outline-color:#77736D}
+ .years.hh-year-slider button:active{border-color:transparent}
+ .card{
+  background:linear-gradient(155deg,#F3F0ED,#F0EDE9);
+  border-color:#f8f6f342;box-shadow:2px 3px 6px #47423a0d,-1px -1px 1px #ffffff36,inset 0 1px 0 #ffffff36;
+ }
+ .card:hover{
+  border-color:#f8f6f342;box-shadow:2px 3px 6px #47423a0d,-1px -1px 1px #ffffff36,inset 0 1px 0 #ffffff36;
+  transform:translateY(-2px);
+ }
+ .card h3 a:hover{color:inherit;text-decoration-color:currentColor}
+ .card-footer a:hover{text-decoration-color:currentColor}
+}
+@media (prefers-reduced-motion:reduce){.card:hover{transform:none}}
