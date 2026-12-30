@@ -37,7 +37,7 @@ fetch('catalog.json').then(x=>{if(!x.ok)throw Error('catalog');return x.json()})
   ball.classList.add('hh-football');
   ball.style.cursor='grab';ball.style.touchAction='none';ball.style.outline='none';
   ball.append(make('circle',{r:30,fill:'none',stroke:'none',class:'hh-ball-focus','pointer-events':'none'}));
-  const focusStyle=document.createElement('style');focusStyle.textContent='.hh-football{outline:none!important}.hh-football:focus-visible .hh-ball-focus{stroke:#C0CCA4;stroke-width:2.4}';document.head.append(focusStyle);
+  const focusStyle=document.createElement('style');focusStyle.textContent='.feature-graphic,.feature-graphic>svg,.hh-football,.hh-football *{-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}.hh-football{outline:none!important}.hh-football:focus-visible:not(.hh-pointer-active) .hh-ball-focus{stroke:#C0CCA4;stroke-width:2.4}';document.head.append(focusStyle);
   ball.setAttribute('tabindex','0');ball.setAttribute('role','button');
   ball.setAttribute('aria-label','Мяч. Толкните щелчком или быстрым движением. Стрелки и Enter — управление с клавиатуры.');
   const status=document.createElement('span');status.setAttribute('role','status');
@@ -92,6 +92,7 @@ fetch('catalog.json').then(x=>{if(!x.ok)throw Error('catalog');return x.json()})
   }
   ball.addEventListener('pointerdown',e=>{
     if(celebrating||pointer!==null||e.button!==0)return;
+    ball.classList.add('hh-pointer-active');
     stop();const p=point(e);offsetX=x-p.x;offsetY=y-p.y;pointer=e.pointerId;
     startPoint={x:p.x,y:p.y};samples=[];dragged=false;record(p);
     ball.setPointerCapture(pointer);ball.style.cursor='grabbing';e.preventDefault();
@@ -124,7 +125,9 @@ fetch('catalog.json').then(x=>{if(!x.ok)throw Error('catalog');return x.json()})
   });
   const cancel=e=>{if(pointer===e.pointerId){pointer=null;ball.style.cursor='grab';stop()}};
   ball.addEventListener('pointercancel',cancel);ball.addEventListener('lostpointercapture',cancel);
+  ball.addEventListener('blur',()=>ball.classList.remove('hh-pointer-active'));
   ball.addEventListener('keydown',e=>{
+    ball.classList.remove('hh-pointer-active');
     if(celebrating||pointer!==null)return;const step=e.shiftKey?24:12;
     const moves={ArrowLeft:[-step,0],ArrowRight:[step,0],ArrowUp:[0,-step],ArrowDown:[0,step]};
     if(moves[e.key]){e.preventDefault();stop();aim=[moves[e.key][0]/step,moves[e.key][1]/step];move(x+moves[e.key][0],y+moves[e.key][1])}
