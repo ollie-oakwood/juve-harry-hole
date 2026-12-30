@@ -218,3 +218,7 @@ body{background:linear-gradient(145deg,#F0EDE9,#E9E6E2 62%,#EEEBE7)}
 @media (max-width:600px){
  .article-body img,.article-body .article-image img{max-width:90%}
 }
+
+/* Slightly smaller desktop reading type and softly rounded article photos. */
+@media (min-width:851px){.article-wrap .article-body{font-size:15px;line-height:1.72}}
+.article-body img,.article-body .article-image img{border-radius:8px}
