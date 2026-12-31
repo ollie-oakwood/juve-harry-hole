@@ -92,3 +92,37 @@ function makeSavedButton(id,kind,after){
 })();
 
 
+
+/* Compact editorial and text-similarity recommendations; all links are local. */
+(() => {
+ const main=document.querySelector('.article-wrap'),body=main?.querySelector('.article-body');
+ const id=document.querySelector('link[rel="canonical"]')?.href.match(/\/(\d+)\.html(?:[?#]|$)/)?.[1];
+ if(!main||!body||!id)return;
+ fetch('../topics.json').then(r=>{if(!r.ok)throw Error('topics');return r.json()}).then(db=>{
+  const current=db.articles[id];if(!current)return;
+  const italy=current.collection==='italy', allowed=new Set(['cities','clubs','symbols']);
+  const topics=current.topics.filter(k=>italy===allowed.has(k));
+  const tagRow=document.createElement('div');tagRow.className='hh-article-topics';
+  tagRow.setAttribute('aria-label','Темы статьи');
+  for(const key of topics){
+    const link=document.createElement('a');link.textContent=db.topics[key];link.href='../'+(italy?'italy.html':'index.html')+'?topic='+encodeURIComponent(key)+'#archive';tagRow.append(link);
+  }
+  const section=document.createElement('section');section.className='hh-related';section.setAttribute('aria-labelledby','hh-related-title');
+  const h=document.createElement('h2');h.id='hh-related-title';h.textContent='Похожие статьи';
+  const grid=document.createElement('div');grid.className='hh-related-grid';
+  const format=new Intl.DateTimeFormat('ru-RU',{year:'numeric',month:'long',day:'numeric',timeZone:'Europe/Moscow'});
+  for(const key of current.related){
+    const rec=db.articles[key];if(!rec||key===id)continue;
+    const link=document.createElement('a');link.className='hh-related-card';link.href=key+'.html';
+    const meta=document.createElement('span');meta.className='hh-related-meta';
+    const dt=document.createElement('time');dt.dateTime=rec.date;dt.textContent=format.format(new Date(rec.date+'T12:00:00+03:00'));
+    meta.append(dt);
+    if(rec.collection!==current.collection){const badge=document.createElement('span');badge.className='hh-related-collection';badge.textContent=rec.collection==='italy'?'Маленькая Италия':'Ювентус';meta.append(badge)}
+    const title=document.createElement('span');title.className='hh-related-title';title.textContent=rec.title;
+    link.append(meta,title);grid.append(link);
+  }
+  if(tagRow.children.length) section.append(tagRow);
+  if(grid.children.length)section.append(h,grid);
+  if(section.children.length)main.append(section);
+ }).catch(()=>{});
+})();

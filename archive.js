@@ -35,6 +35,28 @@ function makeSavedButton(id,kind,after){
 const SAVED_ONLY=new URL(location.href).searchParams.get('saved')==='1';
 const ITALY=document.body.dataset.collection==='italy';
 const collectionPage=ITALY?'italy.html':'index.html';
+const TOPIC_PARAM=new URL(location.href).searchParams.get('topic');
+const italyTopics=new Set(['cities','clubs','symbols']);
+let topicData=null,topic='all',topicSelect=null;
+const topicAllowed=(key)=>SAVED_ONLY||(ITALY?italyTopics.has(key):!italyTopics.has(key));
+function addTopicFilter(){
+ if(!topicData)return;
+ const counts=new Map();
+ for(const x of data){if(SAVED_ONLY&&!saved.has(String(x.id)))continue;for(const k of topicData.articles[x.id]?.topics||[]){if(topicAllowed(k))counts.set(k,(counts.get(k)||0)+1)}}
+ const row=document.createElement('div');row.className='hh-topic-filter';
+ const label=document.createElement('label');label.htmlFor='hh-topic-select';label.textContent='Темы';
+ topicSelect=document.createElement('select');topicSelect.id='hh-topic-select';
+ const all=document.createElement('option');all.value='all';all.textContent='Все темы';topicSelect.append(all);
+ for(const [key,name] of Object.entries(topicData.topics)){
+  if(!counts.has(key))continue;
+  const opt=document.createElement('option');opt.value=key;opt.textContent=name+' ('+counts.get(key)+')';topicSelect.append(opt);
+ }
+ if(TOPIC_PARAM&&counts.has(TOPIC_PARAM))topic=TOPIC_PARAM;
+ topicSelect.value=topic;
+ topicSelect.addEventListener('change',()=>{topic=topicSelect.value;const u=new URL(location.href);if(topic==='all')u.searchParams.delete('topic');else u.searchParams.set('topic',topic);try{history.replaceState(null,'',u)}catch{}render()});
+ row.append(label,topicSelect);years.after(row);
+}
+
 const fetchJSON=path=>fetch(path).then(r=>{if(!r.ok)throw Error(path);return r.json()});
 const loadCatalog=()=>SAVED_ONLY?Promise.all([fetchJSON('catalog.json'),fetchJSON('italy-catalog.json')]).then(parts=>parts.flat()):fetchJSON(ITALY?'italy-catalog.json':'catalog.json');
 const loadBodyIndex=()=>SAVED_ONLY?Promise.all([fetchJSON('fulltext-index.json'),fetchJSON('italy-fulltext-index.json')]).then(parts=>parts.flat()):fetchJSON(ITALY?'italy-fulltext-index.json':'fulltext-index.json');
@@ -86,9 +108,9 @@ years.addEventListener('focusin',e=>{if(e.target.matches(':focus-visible'))resto
 hoverYears.addEventListener('change',restoreYearIndicator);
 window.addEventListener('resize',moveYearIndicator,{passive:true});
 if(typeof ResizeObserver==='function')new ResizeObserver(moveYearIndicator).observe(years);
-function render(reset=true){if(reset)limit=24;const tokens=normalize(q.value.trim()).split(/\s+/).filter(Boolean);filtered=data.filter(x=>(!SAVED_ONLY||saved.has(String(x.id)))&&(year==='all'||x.date.startsWith(year))&&tokens.every(t=>normalize(x.title).includes(t)||(full.checked&&bodies&&normalize(bodies.get(x.id)||'').includes(t)))).sort((a,b)=>sort.value==='old'?a.date.localeCompare(b.date):b.date.localeCompare(a.date));count.textContent=SAVED_ONLY?'Отложено: '+filtered.length+' из '+data.filter(x=>saved.has(String(x.id))).length+' сохранённых':'Найдено: '+filtered.length+' из '+data.length+' публикаций';grid.replaceChildren();if(!filtered.length){const e=document.createElement('p');e.className='empty';e.textContent=SAVED_ONLY&&!data.some(x=>saved.has(String(x.id)))?'Пока нет отложенных статей. Нажмите «Отложить» в архиве или внутри статьи.':'По этому запросу ничего не найдено. Попробуйте фамилию или другое слово.';grid.append(e)}else grid.append(...filtered.slice(0,limit).map(card));more.hidden=limit>=filtered.length;clear.hidden=!q.value;years.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.year===year)));moveYearIndicator();}
+function render(reset=true){if(reset)limit=24;const tokens=normalize(q.value.trim()).split(/\s+/).filter(Boolean);filtered=data.filter(x=>(!SAVED_ONLY||saved.has(String(x.id)))&&(year==='all'||x.date.startsWith(year))&&(topic==='all'||topicData?.articles[x.id]?.topics.includes(topic))&&tokens.every(t=>normalize(x.title).includes(t)||(full.checked&&bodies&&normalize(bodies.get(x.id)||'').includes(t)))).sort((a,b)=>sort.value==='old'?a.date.localeCompare(b.date):b.date.localeCompare(a.date));count.textContent=SAVED_ONLY?'Отложено: '+filtered.length+' из '+data.filter(x=>saved.has(String(x.id))).length+' сохранённых':'Найдено: '+filtered.length+' из '+data.length+' публикаций';grid.replaceChildren();if(!filtered.length){const e=document.createElement('p');e.className='empty';e.textContent=SAVED_ONLY&&!data.some(x=>saved.has(String(x.id)))?'Пока нет отложенных статей. Нажмите «Отложить» в архиве или внутри статьи.':'По этому запросу ничего не найдено. Попробуйте другую тему, год или слово.';grid.append(e)}else grid.append(...filtered.slice(0,limit).map(card));more.hidden=limit>=filtered.length;clear.hidden=!q.value;years.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.year===year)));moveYearIndicator();}
 function button(y,t){const b=document.createElement('button');b.type='button';b.dataset.year=y;b.textContent=t;b.addEventListener('click',()=>{year=y;render()});return b}
-loadCatalog().then(x=>{data=x;const end=document.querySelector('.end-note');if(end&&end.textContent.includes('Архив пополняется:'))end.textContent='Архив пополняется: '+data.filter(x=>x.local).length+' авторских текстов из '+data.length+' публикаций уже перенесены. Остальные пока доступны по ссылкам на оригиналы.';years.append(button('all','Все годы'),...Array.from(new Set(data.map(x=>x.date.slice(0,4)))).sort().reverse().map(y=>button(y,y)));q.addEventListener('input',()=>render());full.addEventListener('change',()=>{if(!full.checked||bodies){render();return}if(busy)return;busy=true;count.textContent='Загружаем индекс полных текстов…';loadBodyIndex().then(arr=>{bodies=new Map(arr.map(v=>[v.id,v.text]));render()}).catch(()=>{full.checked=false;render();count.textContent+=' · Не удалось загрузить индекс текстов.'}).finally(()=>busy=false)});sort.addEventListener('change',()=>render());clear.addEventListener('click',()=>{q.value='';render();q.focus()});more.addEventListener('click',()=>{limit+=24;render(false)});render()}).catch(()=>{count.textContent='Не удалось загрузить каталог. Обновите страницу.'});})();
+Promise.all([loadCatalog(),fetchJSON('topics.json').catch(()=>null)]).then(([x,topics])=>{topicData=topics;data=x;addTopicFilter();const end=document.querySelector('.end-note');if(end&&end.textContent.includes('Архив пополняется:'))end.textContent='Архив пополняется: '+data.filter(x=>x.local).length+' авторских текстов из '+data.length+' публикаций уже перенесены. Остальные пока доступны по ссылкам на оригиналы.';years.append(button('all','Все годы'),...Array.from(new Set(data.map(x=>x.date.slice(0,4)))).sort().reverse().map(y=>button(y,y)));q.addEventListener('input',()=>render());full.addEventListener('change',()=>{if(!full.checked||bodies){render();return}if(busy)return;busy=true;count.textContent='Загружаем индекс полных текстов…';loadBodyIndex().then(arr=>{bodies=new Map(arr.map(v=>[v.id,v.text]));render()}).catch(()=>{full.checked=false;render();count.textContent+=' · Не удалось загрузить индекс текстов.'}).finally(()=>busy=false)});sort.addEventListener('change',()=>render());clear.addEventListener('click',()=>{q.value='';render();q.focus()});more.addEventListener('click',()=>{limit+=24;render(false)});render()}).catch(()=>{count.textContent='Не удалось загрузить каталог. Обновите страницу.'});})();
 
 
 // A tiny, optional football game on the featured article illustration.

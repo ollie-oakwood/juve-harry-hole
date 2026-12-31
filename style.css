@@ -535,3 +535,22 @@ body{background:linear-gradient(145deg,#FAF8F5,#F5F2EF 62%,#F8F6F3);background-a
  .italy-archive:not(.hh-saved-view) .years.hh-year-slider{grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(0,1fr))}
  .italy-feature .feature-graphic{min-height:155px}
 }
+
+/* Темы и связанные материалы: тот же тёплый бумажный фон архива. */
+.hh-topic-filter{display:flex;align-items:center;gap:12px;margin-top:12px}
+.hh-topic-filter label{font-size:13px;font-weight:650;color:#5e5c57}
+.hh-topic-filter select{appearance:none;-webkit-appearance:none;min-width:0;width:min(100%,330px);min-height:42px;padding:8px 38px 8px 14px;border:1px solid #E1DDD9;border-top-color:#DCD8D3;border-bottom-color:#FFFFFF;border-radius:10px;background-color:#F3F0ED;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='m3 6 5 5 5-5' fill='none' stroke='%23474747' stroke-linecap='round' stroke-width='1.5'/%3E%3C/svg%3E");background-position:right 14px center;background-repeat:no-repeat;color:#474747;font:inherit;box-shadow:inset 0 1px 3px #47423a0d;cursor:pointer}
+.hh-topic-filter select:focus-visible{outline:2px solid #899978;outline-offset:2px}
+.hh-related{margin:28px 0 12px}
+.hh-related h2{margin:16px 0 12px;font-size:clamp(20px,3vw,26px);line-height:1.2;color:#474747}
+.hh-article-topics{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+.hh-article-topics a{display:inline-flex;align-items:center;padding:5px 10px;border:1px solid #E9E5E0;border-radius:8px;background:#F3F0ED;color:#606E52;text-decoration:none;font-size:12px;font-weight:650}
+.hh-related-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.hh-related-card{display:flex;flex-direction:column;gap:9px;min-width:0;padding:16px;background:linear-gradient(155deg,#FDFBF9,#FAF8F5);border:1px solid #E9E5E0;border-radius:12px;box-shadow:inset 0 1px 0 #fff,0 2px 6px #47423a0b;color:#474747;text-decoration:none!important;transition:transform .18s ease,color .18s ease;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}
+.hh-related-meta{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 8px;font-size:12px;line-height:1.3;color:#66625c}
+.hh-related-collection{color:#606E52;font-weight:650}
+.hh-related-title{font-size:15px;font-weight:700;line-height:1.4;overflow-wrap:anywhere}
+@media(hover:hover) and (pointer:fine){.hh-related-card:hover{transform:translateY(-2px);color:#606E52;text-decoration:none}.hh-article-topics a:hover{background:#EAEFE3}}
+.hh-related-card:focus-visible,.hh-article-topics a:focus-visible{outline:2px solid #899978;outline-offset:2px}
+@media(max-width:600px){.hh-related-grid{grid-template-columns:1fr;gap:9px}.hh-topic-filter{gap:9px}.hh-topic-filter select{width:100%;flex:1}.hh-related{margin-top:22px}.hh-related-title{font-size:14px}}
+@media(prefers-reduced-motion:reduce){.hh-related-card{transition:none}}
