@@ -42,6 +42,16 @@ function makeSavedButton(id,kind,after){
  return b;
 }
 
+  const collectionNav=document.querySelector('.masthead .links');
+  if(collectionNav){
+    const original=collectionNav.querySelector('a[href$="#archive"]');
+    if(original){
+      original.textContent='Ювентус';original.href='../index.html';original.classList.add('hh-collection-tab');
+      const italy=document.createElement('a');italy.href='../italy.html';italy.className='hh-collection-tab';italy.textContent='Маленькая Италия';
+      original.after(italy);
+      (document.body.dataset.collection==='italy'?italy:original).setAttribute('aria-current','location');
+    }
+  }
   makeSavedNav('../index.html?saved=1#archive');updateSavedControls();
   window.addEventListener('pageshow',refreshSaved);window.addEventListener('storage',e=>{if(e.key===SAVED_KEY||e.key===null)refreshSaved()});document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshSaved()});
   const title=heading.textContent.trim();
@@ -80,4 +90,5 @@ function makeSavedButton(id,kind,after){
  }
  document.body.append(nav);
 })();
+
 

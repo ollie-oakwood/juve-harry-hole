@@ -487,3 +487,51 @@ body{background:linear-gradient(145deg,#F6F4F1,#F0EDE9 62%,#F4F1EE);background-a
 }
 .hh-scroll-nav button:active{background:#E4EBDD}
 
+
+/* Brighter paper without washing out the graphite ink or the football field. */
+:root{--paper:#F7F5F2;--surface:#FBF9F6;--line:#E5E1DD}
+body{background:linear-gradient(145deg,#FAF8F5,#F5F2EF 62%,#F8F6F3);background-attachment:fixed}
+.card,.card:hover,.card:active,.featured{background:linear-gradient(155deg,#FDFBF9,#FAF8F5);border-color:#E9E5E0}
+.card-footer{border-top-color:#EBE8E4}
+.card-footer .pill,.feature-body>.flag{background:#F3F0ED}
+.feature-body>.flag{border-color:#E9E5E0}
+.search input,.filter-top select{background-color:#F3F0ED;border-color:#E1DDD9;border-top-color:#DCD8D3;border-bottom-color:#FFFFFF}
+.years.hh-year-slider{background:linear-gradient(180deg,#EEEAE6,#F4F1EE);border-color:#E1DDD9;border-top-color:#DCD8D3;border-bottom-color:#FFFFFF}
+.years.hh-year-slider::before{background:#FFFEFC}
+.tg,.feature-body .read,.pagination button,.silver-tab,.hh-save-feature,.hh-save-article{background:linear-gradient(180deg,#FFFEFC,#F5F2EF)}
+.hh-share .hh-share-button:not(:hover):not(:active):not(:focus-visible){background:linear-gradient(180deg,#FFFEFC,#F5F2EF);border-color:#E1DDD9}
+.hh-share input{background:#FFFEFC}
+.hh-save-feature[aria-pressed=true],.hh-save-article[aria-pressed=true]{background:#EFF2EB}
+.article-wrap .article-body{background:linear-gradient(155deg,#FFFEFC,#FCFAF7)}
+.article-note,.article-body .image-pending{background:#F4F1ED}
+.article-body blockquote{background:#EBEFE4}
+.footer{background:#F8F6F3;border-color:#E5E1DD}
+.hh-scroll-nav button{background:#FCFAF7;border-color:#E7E3DE}
+@media(hover:hover) and (pointer:fine){
+ .tg:hover,.feature-body .read:hover,.pagination button:hover,.silver-tab:hover{background:linear-gradient(180deg,#F5F2EF,#FFFEFC)}
+ .hh-save-feature:hover,.hh-save-article:hover{background:#FFFEFC}
+ .hh-scroll-nav button:hover{background:#EFF2EA}
+}
+@media(hover:none),(pointer:coarse){
+ .tg:active,.feature-body .read:active,.pagination button:active,.silver-tab:active,.feature-body .read:focus:active{background:#F4F1EE}
+ .feature-body .read:hover,.feature-body .read:focus{background:linear-gradient(180deg,#FFFEFC,#F5F2EF)}
+}
+.hh-scroll-nav button:active{background:#E8EDE2}
+/* Two independent editorial collections, with one personal reading list. */
+.links>a.hh-collection-tab{white-space:nowrap;display:inline-flex;align-items:center;padding:5px 0}
+.links>a.hh-collection-tab[aria-current]{color:#606E52;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px;font-weight:800}
+.italy-hero .hero-graphic{background:#474747}
+.italy-portrait{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+.italy-hero .hero-graphic .label{background:#474747cf}
+.italy-feature .feature-graphic>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 45%}
+.italy-archive .feature-body h2{line-height:1.28;max-width:570px}
+@media(max-width:850px){.links{gap:12px}.links>a.hh-collection-tab{font-size:12px}}
+@media(max-width:600px){
+ .header{padding-block:7px;gap:4px 10px}
+ .header .links{width:100%;justify-content:space-between;gap:6px;flex-wrap:wrap}
+ .links>a.hh-collection-tab{display:inline-flex!important;font-size:12px;min-height:32px}
+ .italy-hero .hero-graphic{width:45%;opacity:.55}
+ .italy-hero h1{font-size:clamp(35px,8.5vw,47px);max-width:80%;letter-spacing:-.03em}
+ .italy-archive:not(.hh-saved-view) .years.hh-year-slider{grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(0,1fr))}
+ .italy-feature .feature-graphic{min-height:155px}
+}
