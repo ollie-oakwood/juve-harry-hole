@@ -554,3 +554,26 @@ body{background:linear-gradient(145deg,#FAF8F5,#F5F2EF 62%,#F8F6F3);background-a
 .hh-related-card:focus-visible,.hh-article-topics a:focus-visible{outline:2px solid #899978;outline-offset:2px}
 @media(max-width:600px){.hh-related-grid{grid-template-columns:1fr;gap:9px}.hh-topic-filter{gap:9px}.hh-topic-filter select{width:100%;flex:1}.hh-related{margin-top:22px}.hh-related-title{font-size:14px}}
 @media(prefers-reduced-motion:reduce){.hh-related-card{transition:none}}
+
+/* Compact archive control bar. The responsive year slider retains its stable touch layout. */
+#archive .filters{row-gap:9px;padding:8px 0 10px;margin-bottom:8px;align-items:center}
+#archive .filter-top{grid-column:1/-1;min-width:0}
+#archive .fulltext-toggle{grid-column:1/-1;margin:0;gap:7px}
+#archive .hh-topic-filter{margin:0;min-width:0;gap:9px}
+#archive .hh-topic-filter select{flex:1;min-width:0;max-width:330px}
+@media(min-width:901px){
+ #archive .filters{grid-template-columns:max-content minmax(0,1fr);column-gap:13px}
+ #archive .search input,#archive .filter-top select{height:40px;min-height:40px;padding-top:7px;padding-bottom:7px;font-size:14px}
+ #archive .years.hh-year-slider{grid-column:1;padding:3px;gap:3px}
+ #archive .years.hh-year-slider button{min-height:32px;padding:5px 13px;font-size:13px}
+ #archive .hh-topic-filter{grid-column:2;width:min(100%,360px);justify-self:start}
+ #archive .hh-topic-filter select{height:40px;min-height:40px;padding-top:5px;padding-bottom:5px;font-size:14px}
+ #archive .fulltext-toggle{font-size:13px}
+ #archive .fulltext-toggle input{width:16px;height:16px}
+}
+@media(max-width:900px){
+ #archive .filters{grid-template-columns:minmax(0,1fr)}
+ #archive .search input,#archive .filter-top select{height:44px;min-height:44px;padding-top:8px;padding-bottom:8px}
+ #archive .hh-topic-filter{width:100%}
+ #archive .hh-topic-filter select{min-height:44px;max-width:none;padding-top:7px;padding-bottom:7px}
+}
