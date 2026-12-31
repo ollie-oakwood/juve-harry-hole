@@ -453,3 +453,37 @@ body:has(.article-wrap) .hh-scroll-nav{right:max(7px,calc((100vw - 820px)/2 - 30
 .hh-feature-actions .hh-save-feature svg{flex:none}
 @media(min-width:601px) and (max-width:900px){.feature-body .hh-feature-actions .read,.feature-body .hh-feature-actions .hh-save-feature{font-size:13px;padding:9px 5px}}
 @media(max-width:600px){.feature-body .hh-feature-actions .read,.feature-body .hh-feature-actions .hh-save-feature{min-height:46px;padding:8px 4px;font-size:clamp(12px,3.8vw,15px)}}
+
+/* A softer, slightly brighter reading palette; masthead, hero and pitch unchanged. */
+:root{--paper:#F3F0ED;--surface:#F8F5F2;--line:#E1DDD9}
+body{background:linear-gradient(145deg,#F6F4F1,#F0EDE9 62%,#F4F1EE);background-attachment:fixed}
+.card,.card:hover,.card:active,.featured{
+ background:linear-gradient(155deg,#FAF8F5,#F7F4F1);
+ border-color:#E4E0DB;
+}
+.card-footer{border-top-color:#E8E4DF}
+.card-footer .pill,.feature-body>.flag{background:#EEEAE6}
+.feature-body>.flag{border-color:#E4E0DB}
+.search input,.filter-top select{background-color:#EEEBE7;border-color:#DBD7D2;border-top-color:#D5D1CC;border-bottom-color:#FDFBF8}
+.years.hh-year-slider{background:linear-gradient(180deg,#E9E6E2,#F0EDE9);border-color:#DBD7D2;border-top-color:#D5D1CC;border-bottom-color:#FDFBF8}
+.years.hh-year-slider::before{background:#FDFBF8;border-color:transparent}
+.tg,.feature-body .read,.pagination button,.silver-tab,.hh-save-feature,.hh-save-article{background:linear-gradient(180deg,#FDFBF9,#F0EDE9)}
+.hh-share .hh-share-button:not(:hover):not(:active):not(:focus-visible){background:linear-gradient(180deg,#FDFBF9,#F0EDE9);border-color:#DCD8D3}
+.hh-share input{background:#FDFBF9}
+.hh-save-feature[aria-pressed=true],.hh-save-article[aria-pressed=true]{background:#ECF0E7}
+.article-wrap .article-body{background:linear-gradient(155deg,#FDFCF9,#FBF9F6)}
+.article-note,.article-body .image-pending{background:#F0EDE9}
+.article-body blockquote{background:#E7EDDE}
+.footer{background:#F4F1EE;border-color:#E0DCD7}
+.hh-scroll-nav button{background:#F8F5F2;border-color:#E1DDD7}
+@media(hover:hover) and (pointer:fine){
+ .tg:hover,.feature-body .read:hover,.pagination button:hover,.silver-tab:hover{background:linear-gradient(180deg,#F1EEEB,#FDFBF9)}
+ .hh-save-feature:hover,.hh-save-article:hover{background:#FBF9F6}
+ .hh-scroll-nav button:hover{background:#ECF0E6}
+}
+@media(hover:none),(pointer:coarse){
+ .tg:active,.feature-body .read:active,.pagination button:active,.silver-tab:active,.feature-body .read:focus:active{background:#F0EDE9}
+ .feature-body .read:hover,.feature-body .read:focus{background:linear-gradient(180deg,#FDFBF9,#F0EDE9)}
+}
+.hh-scroll-nav button:active{background:#E4EBDD}
+
